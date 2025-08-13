@@ -1,0 +1,98 @@
+<!--
+  Motherly Foods - Single-file static website
+  Files: save as index.html. Create an `images/` folder next to it and add the product images with the filenames listed below.
+
+  IMPORTANT: Replace PHONE_NUMBER and EMAIL constants in the <script> with your real WhatsApp number and email.
+
+  Image filenames (place in images/):
+    gur_patti.jpg
+    til_ladoo.jpg
+    gol_mathri.jpg
+    besan_ladoo.jpg
+    namak_pare.jpg
+    achari_mathri.jpg
+    masala_mathri.jpg
+    shakar_para.jpg
+    moong_dal_namkeen.jpg
+
+  How to run locally:
+    1. Save this file as index.html inside a folder `motherly-foods`.
+    2. Create a subfolder `images` and copy your renamed images into it.
+    3. Open a terminal in the folder and run: python -m http.server 8000
+    4. Open http://localhost:8000 in your browser.
+
+  This single file includes CSS, HTML and JS (gallery, cart, localStorage, checkout via WhatsApp & Email).
+-->
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Motherly Foods — Love in every bite</title>
+
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <h1>Motherly Foods</h1>
+      <p>Love in every bite — Taste which reminds you of your MAA's love</p>
+      <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+    </header>
+    <button id="cart-btn" title="Open cart">
+      🛒 <span id="cart-count">0</span>
+    </button>
+    <main>
+      <!-- Shop -->
+      <section id="shop-page">
+        <div class="top-row">
+          <div>
+            <h2 style="margin: 0">Our Products</h2>
+            <p class="muted" style="margin: 6px 0 0">
+              Traditional homemade snacks &amp; treats — freshly made in small
+              batches.
+            </p>
+          </div>
+          <div style="text-align: right">
+            <button class="btn" onclick="location.hash='#cart'; showCartPage()">
+              View Cart
+            </button>
+          </div>
+        </div>
+        <div class="products" id="products-grid"></div>
+        <section style="margin-top: 18px">
+          <h3>About Us</h3>
+          <p>
+            At Motherly Foods we make authentic, homemade snacks using
+            traditional recipes passed down through generations. Small batches,
+            real ingredients, love in every bite.
+          </p>
+        </section>
+      </section>
+      <!-- Cart -->
+      <section id="cart-page">
+        <h2>Your Cart</h2>
+        <div id="cart-content">
+          <p><em>Cart is empty.</em></p>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" id="order-ws">Order via WhatsApp</button>
+          <button class="btn" id="order-mail">Order via Email</button>
+          <button class="btn" id="continue-shop" style="background: #666">
+            Continue shopping
+          </button>
+        </div>
+      </section>
+    </main>
+    <!-- Lightbox -->
+    <div aria-hidden="true" class="lightbox" id="lightbox">
+      <button class="lb-close" id="lb-close">✕</button>
+      <button class="lb-prev" id="lb-prev">❮</button>
+      <img alt="" id="lb-image" src="" />
+      <button class="lb-next" id="lb-next">❯</button>
+    </div>
+    <footer>© 2025 Motherly Foods. All rights reserved.</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
